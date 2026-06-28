@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rustech Net Solutions</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0a1628;
+      --navy-mid: #112240;
+      --blue: #1a6fe8;
+      --blue-light: #3d8ef0;
+      --cyan: #00d4ff;
+      --cyan-dim: rgba(0,212,255,0.12);
+      --white: #ffffff;
+      --gray-100: #f0f4fb;
+      --gray-200: #dce5f5;
+      --gray-400: #8fa3c3;
+      --gray-600: #4a6080;
+      --text: #0a1628;
+      --text-muted: #4a6080;
+      --success: #0f9960;
+      --radius: 12px;
+      --radius-lg: 20px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10,22,40,0.97);
+      backdrop-filter: blur(8px);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.2rem; font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.02em;
+    }
+    .nav-logo span { color: var(--cyan); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--gray-400); text-decoration: none;
+      font-size: 0.875rem; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--blue);
+      color: var(--white); border: none; cursor: pointer;
+      padding: 0.5rem 1.25rem; border-radius: 8px;
+      font-size: 0.875rem; font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--blue-light); }
+
+    /* HERO */
+    .hero {
+      background: var(--navy);
+      padding: 140px 2rem 100px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -80px; left: 50%; transform: translateX(-50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(26,111,232,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--cyan-dim);
+      border: 1px solid rgba(0,212,255,0.3);
+      color: var(--cyan); font-size: 0.8rem; font-weight: 600;
+      padding: 0.3rem 0.9rem; border-radius: 50px;
+      margin-bottom: 1.5rem; letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .hero-badge::before { content: '●'; font-size: 0.6rem; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 em { color: var(--cyan); font-style: normal; }
+
+    .hero p {
+      font-size: 1.1rem; color: var(--gray-400);
+      max-width: 520px; margin: 0 auto 2.5rem;
+    }
+
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--blue); color: var(--white);
+      padding: 0.85rem 2rem; border-radius: var(--radius);
+      font-weight: 700; font-size: 1rem;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-primary:hover { background: var(--blue-light); transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent; color: var(--white);
+      padding: 0.85rem 2rem; border-radius: var(--radius);
+      font-weight: 600; font-size: 1rem;
+      text-decoration: none; cursor: pointer;
+      border: 1.5px solid rgba(255,255,255,0.25);
+      transition: border-color 0.2s, transform 0.1s;
+    }
+    .btn-outline:hover { border-color: var(--cyan); transform: translateY(-1px); }
+
+    /* STATS STRIP */
+    .stats {
+      background: var(--navy-mid);
+      padding: 2.5rem 2rem;
+      display: flex; justify-content: center; gap: 4rem; flex-wrap: wrap;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.2rem; font-weight: 800;
+      color: var(--white);
+    }
+    .stat-num span { color: var(--cyan); }
+    .stat-label { font-size: 0.85rem; color: var(--gray-400); margin-top: 2px; }
+
+    /* WHY SECTION */
+    .section { padding: 80px 2rem; max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--blue);
+      margin-bottom: 0.6rem;
+    }
+    .section h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 800; letter-spacing: -0.02em;
+      color: var(--navy); margin-bottom: 1rem;
+    }
+    .section .lead {
+      font-size: 1.05rem; color: var(--text-muted);
+      max-width: 520px; margin-bottom: 3rem;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .feature-card {
+      background: var(--gray-100);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      border: 1px solid var(--gray-200);
+      transition: box-shadow 0.2s;
+    }
+    .feature-card:hover { box-shadow: 0 4px 24px rgba(26,111,232,0.1); }
+    .feature-icon {
+      width: 48px; height: 48px;
+      background: var(--navy);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1rem;
+      font-size: 1.4rem;
+    }
+    .feature-card h3 {
+      font-size: 1rem; font-weight: 700;
+      color: var(--navy); margin-bottom: 0.4rem;
+    }
+    .feature-card p { font-size: 0.9rem; color: var(--text-muted); }
+
+    /* PLAN SECTION */
+    .plan-section {
+      background: var(--navy);
+      padding: 80px 2rem;
+    }
+    .plan-inner { max-width: 1100px; margin: 0 auto; }
+    .plan-section .section-label { color: var(--cyan); }
+    .plan-section h2 { color: var(--white); }
+    .plan-section .lead { color: var(--gray-400); }
+
+    .plan-card {
+      background: var(--navy-mid);
+      border: 1.5px solid rgba(0,212,255,0.25);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      max-width: 420px;
+      position: relative;
+      overflow: hidden;
+    }
+    .plan-card::before {
+      content: 'BEST VALUE';
+      position: absolute; top: 20px; right: -32px;
+      background: var(--cyan); color: var(--navy);
+      font-size: 0.7rem; font-weight: 800;
+      padding: 4px 40px; transform: rotate(45deg);
+      letter-spacing: 0.08em;
+    }
+    .plan-name {
+      font-size: 0.8rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--cyan); margin-bottom: 0.75rem;
+    }
+    .plan-price {
+      font-family: 'Syne', sans-serif;
+      font-size: 3.5rem; font-weight: 800;
+      color: var(--white); line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+    .plan-price sup { font-size: 1.5rem; vertical-align: super; }
+    .plan-price sub { font-size: 1rem; color: var(--gray-400); }
+    .plan-desc { color: var(--gray-400); font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .plan-features { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .plan-features li {
+      color: var(--gray-200); font-size: 0.9rem;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .plan-features li::before { content: '✓'; color: var(--cyan); font-weight: 700; }
+    .plan-cta {
+      display: inline-block; margin-top: 2rem;
+      background: var(--cyan); color: var(--navy);
+      padding: 0.9rem 2.5rem; border-radius: var(--radius);
+      font-weight: 800; font-size: 1rem;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+      width: 100%; text-align: center;
+    }
+    .plan-cta:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    /* AREA SECTION */
+    .area-section { background: var(--gray-100); padding: 80px 2rem; }
+    .area-inner { max-width: 1100px; margin: 0 auto; }
+    .area-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: white; border: 1px solid var(--gray-200);
+      color: var(--navy); padding: 0.5rem 1rem;
+      border-radius: 50px; font-size: 0.9rem; font-weight: 600;
+      margin-top: 1rem;
+    }
+    .area-pill::before { content: '📍'; }
+
+    /* FORM SECTION */
+    .form-section { padding: 80px 2rem; max-width: 760px; margin: 0 auto; }
+    .form-section h2 { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: var(--navy); margin-bottom: 0.5rem; }
+    .form-section .lead { color: var(--text-muted); margin-bottom: 2.5rem; }
+
+    .app-form {
+      background: var(--gray-100);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+    .form-group label {
+      font-size: 0.85rem; font-weight: 600;
+      color: var(--navy);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 0.7rem 0.9rem;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--blue);
+    }
+    .form-group textarea { resize: vertical; min-height: 80px; }
+    .form-note {
+      font-size: 0.8rem; color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .form-note::before { content: '🔒'; }
+    .submit-btn {
+      width: 100%;
+      background: var(--blue); color: var(--white);
+      padding: 0.95rem 2rem; border-radius: var(--radius);
+      font-weight: 700; font-size: 1rem;
+      border: none; cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      font-family: 'Inter', sans-serif;
+    }
+    .submit-btn:hover { background: var(--blue-light); transform: translateY(-1px); }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    .success-msg {
+      display: none;
+      background: #e8f9f1; border: 1.5px solid #0f9960;
+      border-radius: var(--radius); padding: 1.5rem;
+      text-align: center; color: var(--success);
+      font-weight: 600; font-size: 1rem;
+      margin-top: 1rem;
+    }
+    .success-msg::before { content: '✅ '; font-size: 1.3rem; }
+
+    /* FOOTER */
+    footer {
+      background: var(--navy); color: var(--gray-400);
+      text-align: center; padding: 2.5rem 2rem;
+      font-size: 0.85rem;
+    }
+    footer strong { color: var(--white); }
+    footer .footer-area { color: var(--gray-600); margin-top: 0.4rem; font-size: 0.8rem; }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .form-row { grid-template-columns: 1fr; }
+      .stats { gap: 2rem; }
+      .app-form { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Rustech <span>Net <span></span>Solution</span></span></div>
+  <ul class="nav-links">
+    <li><a href="#bakit">Bakit Kami</a></li>
+    <li><a href="#plans">Plans</a></li>
+    <li><a href="#area">Service Area</a></li>
+    <li><a href="#apply">Mag-apply</a></li>
+  </ul>
+  <a class="nav-cta" href="#apply">Mag-apply Na</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Internet para sa lahat</div>
+  <h1>Mabilis. Mura.<br><em>Maaasahan.</em></h1>
+  <p>Inihatid namin ang kalidad na internet sa mga lugar na hindi pa naaabot ng malalaking telco — dahil kayo ay may karapatang makakonekta.</p>
+  <div class="hero-btns">
+    <a class="btn-primary" href="#apply">Mag-apply Ngayon</a>
+    <a class="btn-outline" href="#plans">Tingnan ang Plans</a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num"><span>100</span> Mbps</div>
+    <div class="stat-label">Internet Speed</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">₱<span>700</span></div>
+    <div class="stat-label">Presyo bawat Buwan</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num"><span>UNLI</span></div>
+    <div class="stat-label">Walang Data Cap</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num"><span>24/7</span></div>
+    <div class="stat-label">Tech Support</div>
+  </div>
+</div>
+
+<!-- WHY -->
+<section class="section" id="bakit">
+  <div class="section-label">Bakit Kami</div>
+  <h2>Internet na para talaga sa inyo</h2>
+  <p class="lead">Hindi kayo tinanggal sa listahan. Kami ay narito para sa mga komunidad na hindi naabot ng malalaking kumpanya.</p>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">⚡</div>
+      <h3>Tunay na Mabilis</h3>
+      <p>100 Mbps na bilis — para sa streaming, online class, trabaho, at gaming.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💰</div>
+      <h3>Abot-Kayang Presyo</h3>
+      <p>₱700 lang bawat buwan. Walang hidden charges, walang extra fees.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">♾️</div>
+      <h3>Unlimited Data</h3>
+      <p>UNLI internet — walang data cap, walang throttling. Gamitin nang gamitin.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🏘️</div>
+      <h3>Para sa Komunidad</h3>
+      <p>Lokal na serbisyo, mabilis na suporta, at tunay na pag-alaga sa aming mga subscriber.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PLAN -->
+<section class="plan-section" id="plans">
+  <div class="plan-inner">
+    <div class="section-label">Aming Alok</div>
+    <h2 style="color: white;">Simpleng plan, walang sorpresa</h2>
+    <p class="lead" style="margin-bottom: 2.5rem;">Isa lang ang kailangan mo — at ito na iyon.</p>
+    <div class="plan-card">
+      <div class="plan-name">Plan 700 Unlimited</div>
+      <div class="plan-price"><sup>₱</sup>700<sub>/buwan</sub></div>
+      <div class="plan-desc">Pinakasikat na plan namin. Walang kontrata, walang lock-in.</div>
+      <ul class="plan-features">
+        <li>Flexible Mbps download speed</li>
+        <li>Unlimited data — walang data cap</li>
+        <li>1000 pesos installation Fee</li>
+        <li>24/7 customer support</li>
+        <li>Stable na koneksyon araw at gabi</li>
+      </ul>
+      <a class="plan-cta" href="#apply">Mag-apply para sa Plan na Ito</a>
+    </div>
+  </div>
+</section>
+
+<!-- AREA -->
+<section class="area-section" id="area">
+  <div class="area-inner">
+    <div class="section-label">Saan Kami Nandoon</div>
+    <h2 class="section h2" style="font-family: 'Syne', sans-serif; font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 800; color: var(--navy); margin-bottom: 0.5rem;">Service Area</h2>
+    <p style="color: var(--text-muted); margin-bottom: 1rem;">Kasalukuyan naming siniserbisyuhan ang sumusunod na lugar:</p>
+    <div class="area-pill">Brgy. 8, Lucena City, Quezon</div>
+    <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 1.5rem;">
+      Hindi pa kasama ang iyong lugar? Mag-apply pa rin — pinapalawak namin ang aming coverage base sa demand. Makikipag-ugnayan kami sa inyo kapag available na sa inyong area.
+    </p>
+  </div>
+</section>
+
+<!-- APPLY FORM -->
+<section class="form-section" id="apply">
+  <div class="section-label">Application Form</div>
+  <h2>Mag-apply Na</h2>
+  <p class="lead">Sagutan ang form sa ibaba at kami ay makikipag-ugnayan sa inyo para sa installation.</p>
+
+  <!--
+    PARA GUMANA ANG FORM SA GMAIL:
+    1. Pumunta sa https://formspree.io at mag-sign up gamit ang rinceghrio@gmail.com
+    2. Gumawa ng bagong form → makakakuha ka ng form ID (hal. xpwzabcd)
+    3. Palitan ang "YOUR_FORMSPREE_ID" sa action URL ng iyong actual na ID
+  -->
+  <form class="app-form" id="applyForm" action="https://formspree.io/f/xkoazokb" method="POST">
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="fname">Pangalan *</label>
+        <input type="text" id="fname" name="Pangalan" placeholder="Juan" required />
+      </div>
+      <div class="form-group">
+        <label for="lname">Apelyido *</label>
+        <input type="text" id="lname" name="Apelyido" placeholder="dela Cruz" required />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="phone">Cellphone Number *</label>
+      <input type="tel" id="phone" name="Cellphone" placeholder="09XXXXXXXXX" required />
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email Address (optional)</label>
+      <input type="email" id="email" name="Email" placeholder="juan@email.com" />
+    </div>
+
+    <div class="form-group">
+      <label for="address">Kumpletong Address *</label>
+      <input type="text" id="address" name="Address" placeholder="Blk/Lot, Street, Brgy. 8, Lucena City" required />
+    </div>
+
+    <div class="form-group">
+      <label for="plan">Plan na Gusto *</label>
+      <select id="plan" name="Plan" required>
+        <option value="" disabled selected>Piliin ang plan</option>
+        <option value="Plan 700 UNLI">Plan 700 UNLI — ₱700/buwan</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="notes">Karagdagang Mensahe (optional)</label>
+      <textarea id="notes" name="Mensahe" placeholder="Hal. oras na pwede para sa installation, special instructions, atbp."></textarea>
+    </div>
+
+    <input type="hidden" name="_subject" value="Bagong Application — Rustech Net Solutions" />
+    <input type="hidden" name="_next" value="" />
+
+    <p class="form-note">Ang iyong impormasyon ay ligtas at hindi ibabahagi sa ibang partido.</p>
+    <button type="submit" class="submit-btn" id="submitBtn">Isumite ang Application</button>
+
+    <div class="success-msg" id="successMsg">
+      Natanggap na ang inyong application! Makikipag-ugnayan kami sa inyo sa lalong madaling panahon.
+    </div>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Rustech Net Solutions</strong>
+  <div class="footer-area">📍 Brgy. 8, Lucena City, Quezon Province</div>
+  <div style="margin-top: 1rem;">© 2026 Rustech Net Solutions. Lahat ng karapatan ay nakalaan.</div>
+</footer>
+
+<script>
+  const form = document.getElementById('applyForm');
+  const btn = document.getElementById('submitBtn');
+  const successMsg = document.getElementById('successMsg');
+
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    btn.disabled = true;
+    btn.textContent = 'Isinusumite...';
+
+    try {
+      const data = new FormData(form);
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (response.ok) {
+        form.reset();
+        btn.style.display = 'none';
+        successMsg.style.display = 'block';
+      } else {
+        btn.disabled = false;
+        btn.textContent = 'Isumite ang Application';
+        alert('May error. Pakisubukan ulit.');
+      }
+    } catch {
+      btn.disabled = false;
+      btn.textContent = 'Isumite ang Application';
+      alert('Hindi makakonekta. Pakitingnan ang inyong internet connection.');
+    }
+  });
+</script>
+
+</body>
+</html>
