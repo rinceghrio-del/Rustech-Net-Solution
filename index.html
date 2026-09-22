@@ -523,37 +523,75 @@
   <div style="margin-top: 1rem;">© 2026 Rustech Net Solutions. Lahat ng karapatan ay nakalaan.</div>
 </footer>
 
-<script>
+<script type="module">
+  // Same Firebase project na ginagamit ng subscriber tracker dashboard mo —
+  // kaya diretso dito lumalabas ang applications sa "Install" tab.
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBZRQuUAB_oDKceY6nmQlPXUgXGrM1nZTM",
+    authDomain: "rustech-subscriber-tracker.firebaseapp.com",
+    projectId: "rustech-subscriber-tracker",
+    storageBucket: "rustech-subscriber-tracker.firebasestorage.app",
+    messagingSenderId: "306366164792",
+    appId: "1:306366164792:web:bd93d64ce0355a986b5bcd"
+  };
+
+  const firebaseApp = initializeApp(firebaseConfig);
+  const db = getFirestore(firebaseApp);
+
   const form = document.getElementById('applyForm');
   const btn = document.getElementById('submitBtn');
   const successMsg = document.getElementById('successMsg');
 
-  form.addEventListener('submit', async function(e) {
+  form.addEventListener('submit', async function (e) {
     e.preventDefault();
     btn.disabled = true;
     btn.textContent = 'Isinusumite...';
 
-    try {
-      const data = new FormData(form);
-      const response = await fetch(form.action, {
-        method: 'POST',
-        body: data,
-        headers: { 'Accept': 'application/json' }
-      });
+    const fname = document.getElementById('fname').value.trim();
+    const lname = document.getElementById('lname').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const address = document.getElementById('address').value.trim();
+    const planSelectEl = document.getElementById('plan');
+    const planText = planSelectEl.options[planSelectEl.selectedIndex]?.text || planSelectEl.value;
+    const extraNotes = document.getElementById('notes').value.trim();
 
-      if (response.ok) {
-        form.reset();
-        btn.style.display = 'none';
-        successMsg.style.display = 'block';
-      } else {
-        btn.disabled = false;
-        btn.textContent = 'Isumite ang Application';
-        alert('May error. Pakisubukan ulit.');
-      }
-    } catch {
+    const contact = email ? `${phone} (${email})` : phone;
+    const notes = [`Plan: ${planText}`, extraNotes].filter(Boolean).join(' — ');
+
+    // 1) Diretso sa Install tab ng backlog dashboard (Firestore).
+    const firestorePromise = addDoc(collection(db, 'installRequests'), {
+      name: `${fname} ${lname}`.trim(),
+      contact,
+      address,
+      notes,
+      status: 'pending',
+      requestedAt: serverTimestamp(),
+      scheduledDate: null
+    });
+
+    // 2) Email notification pa rin sa inyo via Formspree — backup lang,
+    //    hindi na ito ang pangunahing daan papunta sa dashboard.
+    const formspreePromise = fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { Accept: 'application/json' }
+    });
+
+    const results = await Promise.allSettled([firestorePromise, formspreePromise]);
+    const anySucceeded = results.some((r) => r.status === 'fulfilled');
+
+    if (anySucceeded) {
+      form.reset();
+      btn.style.display = 'none';
+      successMsg.style.display = 'block';
+    } else {
       btn.disabled = false;
       btn.textContent = 'Isumite ang Application';
-      alert('Hindi makakonekta. Pakitingnan ang inyong internet connection.');
+      alert('May error. Pakisubukan ulit.');
     }
   });
 </script>
